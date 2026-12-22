@@ -1,6 +1,5 @@
 """Sphinx configuration."""
 
-import ast
 import copy
 import datetime
 import json
@@ -8,9 +7,7 @@ import os
 from pathlib import Path
 import re
 import shutil
-from typing import Any, Optional, Tuple
 
-import astunparse
 import pyhdfe
 import sphinx.application
 
@@ -56,23 +53,23 @@ extensions = [
 ]
 intersphinx_mapping = {
     'python': ('https://docs.python.org/3.6/', None),
-    'numpy': ('https://docs.scipy.org/doc/numpy/', None),
-    'scipy': ('https://docs.scipy.org/doc/scipy/reference/', None),
+    'numpy': ('https://numpy.org/doc/stable/', None),
+    'scipy': ('https://docs.scipy.org/doc/scipy/', None),
 }
 extlinks = {
     'rtd': (f'{rtd_url}/%s', None),
     'pdf': (f'{pdf_url}/%s', None),
 }
-mathjax_config = {
-    'HTML-CSS': {
+mathjax4_config = {
+    'chtml': {
         'matchFontHeight': False,
-        'fonts': ['Latin-Modern', 'TeX'],
     }
 }
 math_numfig = True
 math_number_all = True
 numfig_secnum_depth = 0
 autosummary_generate = True
+autodoc_typehints = 'none'
 numpydoc_show_class_members = False
 autosectionlabel_prefix_document = True
 nbsphinx_prolog = read('templates/nbsphinx_prolog.rst')
@@ -153,25 +150,8 @@ def process_notebooks() -> None:
             updated_path.write_text(json.dumps(updated, indent=1, sort_keys=True, separators=(', ', ': ')))
 
 
-def process_signature(*args: Any) -> Optional[Tuple[str, str]]:
-    """Strip type hints from signatures."""
-    signature = args[5]
-    if signature is None:
-        return None
-    assert isinstance(signature, str)
-    node = ast.parse(f'def f{signature}: pass').body[0]
-    assert isinstance(node, ast.FunctionDef)
-    node.returns = None
-    if node.args.args:
-        for arg in node.args.args:
-            arg.annotation = None
-    return astunparse.unparse(node).splitlines()[2][5:-1], ''
-
-
 def setup(app: sphinx.application.Sphinx) -> None:
-    """Clean directories, process notebooks, configure extra resources, and strip type hints."""
+    """Clean directories, process notebooks, and configure extra resources."""
     clean_directories()
     process_notebooks()
-    app.add_javascript('override.js')
-    app.add_stylesheet('override.css')
-    app.connect('autodoc-process-signature', process_signature)
+    app.add_css_file('override.css')

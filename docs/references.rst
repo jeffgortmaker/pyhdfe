@@ -42,7 +42,7 @@ Gaure, Simen (2013a). `OLS with multiple high dimensional category variables <ht
 Gaure (2013b)
 ~~~~~~~~~~~~~
 
-Gaure, Simen (2013b). `lfe: Linear group fixed effects <https://journal.r-project.org/archive/2013-2/gaure.pdf>`_. *The R Journal, 5* (2), 104-117.
+Gaure, Simen (2013b). `lfe: Linear group fixed effects <https://doi.org/10.32614/RJ-2013-031>`_. *The R Journal, 5* (2), 104-117.
 
 
 Gearhart and Koshy (1989)
