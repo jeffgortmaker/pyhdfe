@@ -56,17 +56,16 @@ extensions = [
 ]
 intersphinx_mapping = {
     'python': ('https://docs.python.org/3.6/', None),
-    'numpy': ('https://docs.scipy.org/doc/numpy/', None),
-    'scipy': ('https://docs.scipy.org/doc/scipy/reference/', None),
+    'numpy': ('https://numpy.org/doc/stable/', None),
+    'scipy': ('https://docs.scipy.org/doc/scipy/', None),
 }
 extlinks = {
     'rtd': (f'{rtd_url}/%s', None),
     'pdf': (f'{pdf_url}/%s', None),
 }
-mathjax_config = {
-    'HTML-CSS': {
+mathjax4_config = {
+    'chtml': {
         'matchFontHeight': False,
-        'fonts': ['Latin-Modern', 'TeX'],
     }
 }
 math_numfig = True
@@ -172,6 +171,5 @@ def setup(app: sphinx.application.Sphinx) -> None:
     """Clean directories, process notebooks, configure extra resources, and strip type hints."""
     clean_directories()
     process_notebooks()
-    app.add_javascript('override.js')
-    app.add_stylesheet('override.css')
+    app.add_css_file('override.css')
     app.connect('autodoc-process-signature', process_signature)

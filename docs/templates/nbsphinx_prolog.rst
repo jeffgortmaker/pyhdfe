@@ -1,4 +1,4 @@
-{% set path = env.doc2path(env.docname, base=None).replace('\\', '/') %}
+{% set path = env.doc2path(env.docname, base=None).as_posix() %}
 
 .. only:: html
 
