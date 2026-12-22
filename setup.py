@@ -23,7 +23,7 @@ setup(
         'tests': ['pytest', 'pytest-xdist'],
         'docs': [
             'sphinx==2.0.0', 'ipython', 'astunparse', 'sphinx-rtd-theme==0.4.3', 'nbsphinx==0.5.0', 'jinja2~=2.11',
-            'docutils==0.17',
+            'docutils==0.23.1',
         ],
     },
     include_package_data=True,
