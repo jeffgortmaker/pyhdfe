@@ -22,7 +22,7 @@ setup(
     extras_require={
         'tests': ['pytest', 'pytest-xdist'],
         'docs': [
-            'sphinx==9.2.0', 'ipython', 'astunparse', 'sphinx-rtd-theme==3.1.1', 'nbsphinx==0.9.8', 'docutils==0.23.2',
+            'sphinx==9.2.0', 'ipython', 'sphinx-rtd-theme==3.1.1', 'nbsphinx==0.9.8', 'docutils==0.23.2',
         ],
     },
     include_package_data=True,
